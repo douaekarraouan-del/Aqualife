@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-primary mb-4">🏊 Liste des Bassins</h2>
+<div class="row">
+    {% for bassin in bassins %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ bassin.nom_bassin }}</h5>
+                <span class="badge 
+                    {% if bassin.type_eau == 'Salée' %}badge-salee
+                    {% elif bassin.type_eau == 'Douce' %}badge-douce
+                    {% else %}badge-saumatre{% endif %} text-white">
+                    {{ bassin.type_eau }}
+                </span>
+                <ul class="list-unstyled mt-3">
+                    <li>📦 Volume : {{ bassin.volume_litres }} L</li>
+                    <li>🌡️ Température : {{ bassin.temperature_actuelle }} °C</li>
+                    <li>🧪 pH : {{ bassin.ph_actuel }}</li>
+                </ul>
+                <a href="/bassins/{{ bassin.id }}/" class="btn btn-sm btn-outline-primary">Voir détail</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

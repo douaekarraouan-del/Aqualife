@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="/bassins/" class="btn btn-outline-secondary mb-3">← Retour</a>
+<h2 class="text-primary">🏊 {{ bassin.nom_bassin }}</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        <p><strong>Type d'eau :</strong>
+            <span class="badge 
+                {% if bassin.type_eau == 'Salée' %}badge-salee
+                {% elif bassin.type_eau == 'Douce' %}badge-douce
+                {% else %}badge-saumatre{% endif %} text-white">
+                {{ bassin.type_eau }}
+            </span>
+        </p>
+        <p><strong>Volume :</strong> {{ bassin.volume_litres }} L</p>
+        <p><strong>Température actuelle :</strong> {{ bassin.temperature_actuelle }} °C</p>
+        <p><strong>pH actuel :</strong> {{ bassin.ph_actuel }}</p>
+    </div>
+</div>
+
+<h4 class="mt-4">🐟 Espèces dans ce bassin</h4>
+<ul class="list-group mt-2">
+    {% for espece in bassin.especes.all %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <a href="/especes/{{ espece.id }}/">{{ espece.nom_commun }}</a>
+        {% if espece.alerte_temperature or espece.alerte_ph %}
+        <span class="badge bg-danger">⚠️ Alerte</span>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted">Aucune espèce dans ce bassin.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

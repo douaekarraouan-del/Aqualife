@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="/especes/" class="btn btn-outline-secondary mb-3">← Retour</a>
+<h2 class="text-primary">🐟 {{ espece.nom_commun }}</h2>
+<em class="text-muted">{{ espece.nom_scientifique }}</em>
+
+{% if espece.alerte_temperature or espece.alerte_ph %}
+<div class="alert alert-danger mt-3">
+    ⚠️ <strong>Alerte :</strong>
+    {% if espece.alerte_temperature %} Température hors norme. {% endif %}
+    {% if espece.alerte_ph %} pH hors norme. {% endif %}
+</div>
+{% endif %}
+
+<div class="card mt-3">
+    <div class="card-body">
+        <p><strong>Famille :</strong> {{ espece.famille }}</p>
+        <p><strong>Origine :</strong> {{ espece.origine }}</p>
+        <p><strong>Statut :</strong>
+            <span class="badge 
+                {% if espece.statut == 'En danger' %}bg-danger
+                {% elif espece.statut == 'Vulnérable' %}bg-warning text-dark
+                {% elif espece.statut == 'Protégée' %}bg-success
+                {% else %}bg-secondary{% endif %}">
+                {{ espece.statut }}
+            </span>
+        </p>
+        <p><strong>Température idéale :</strong> {{ espece.temperature_ideale }} °C</p>
+        <p><strong>pH requis :</strong> {{ espece.ph_requis }}</p>
+        <p><strong>Dernière mesure :</strong> {{ espece.derniere_mesure }}</p>
+    </div>
+</div>
+<h4 class="mt-4">🏊 Bassins affectés</h4>
+<ul class="list-group mt-2">
+    {% for b in espece.bassin.all %}
+    <li class="list-group-item">
+        <a href="/bassins/{{ b.id }}/">{{ b.nom_bassin }}</a> — {{ b.type_eau }}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

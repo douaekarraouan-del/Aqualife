@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary">🐟 Liste des Espèces</h2>
+    <a href="/especes/recherche/" class="btn btn-outline-primary">🔍 Recherche & Filtrage</a>
+</div>
+<table class="table table-bordered table-hover bg-white">
+    <thead class="table-primary">
+        <tr>
+            <th>Nom commun</th>
+            <th>Nom scientifique</th>
+            <th>Famille</th>
+            <th>Statut</th>
+            <th>Alertes</th>
+            <th>Détail</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for espece in especes %}
+        <tr>
+            <td>{{ espece.nom_commun }}</td>
+            <td><em>{{ espece.nom_scientifique }}</em></td>
+            <td>{{ espece.famille }}</td>
+            <td>
+                <span class="badge 
+                    {% if espece.statut == 'En danger' %}bg-danger
+                    {% elif espece.statut == 'Vulnérable' %}bg-warning text-dark
+                    {% elif espece.statut == 'Protégée' %}bg-success
+                    {% else %}bg-secondary{% endif %}">
+                    {{ espece.statut }}
+                </span>
+            </td>
+            <td>
+                {% if espece.alerte_temperature %}<span class="badge bg-danger">🌡️ Temp</span>{% endif %}
+                {% if espece.alerte_ph %}<span class="badge bg-warning text-dark">🧪 pH</span>{% endif %}
+            </td>
+            <td><a href="/especes/{{ espece.id }}/" class="btn btn-sm btn-outline-primary">Voir</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

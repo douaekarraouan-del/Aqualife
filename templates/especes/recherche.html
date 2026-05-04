@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-primary mb-4">🔍 Recherche & Filtrage</h2>
+<form method="GET" class="bg-white p-4 rounded shadow-sm mb-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <input type="text" name="nom" class="form-control" placeholder="Nom de l'espèce" value="{{ request.GET.nom }}">
+        </div>
+        <div class="col-md-2">
+            <select name="statut" class="form-select">
+                <option value="">Tous les statuts</option>
+                {% for val, label in statuts %}
+                <option value="{{ val }}" {% if request.GET.statut == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="eau" class="form-select">
+                <option value="">Type d'eau</option>
+                {% for val, label in types_eau %}
+                <option value="{{ val }}" {% if request.GET.eau == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="bassin" class="form-select">
+                <option value="">Tous les bassins</option>
+                {% for b in bassins %}
+                <option value="{{ b.id }}" {% if request.GET.bassin == b.id|stringformat:"s" %}selected{% endif %}>{{ b.nom_bassin }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="text" name="origine" class="form-control" placeholder="Origine" value="{{ request.GET.origine }}">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Rechercher</button>
+    <a href="/especes/recherche/" class="btn btn-outline-secondary mt-3">Réinitialiser</a>
+</form>
+<p class="text-muted">{{ especes|length }} résultat(s) trouvé(s)</p>
+<table class="table table-bordered table-hover bg-white">
+    <thead class="table-primary">
+        <tr>
+            <th>Nom commun</th><th>Famille</th><th>Origine</th><th>Statut</th><th>Alertes</th><th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for espece in especes %}
+        <tr>
+            <td>{{ espece.nom_commun }}</td>
+            <td>{{ espece.famille }}</td>
+            <td>{{ espece.origine }}</td>
+            <td>
+                <span class="badge
+                    {% if espece.statut == 'En danger' %}bg-danger
+                    {% elif espece.statut == 'Vulnérable' %}bg-warning text-dark
+                    {% elif espece.statut == 'Protégée' %}bg-success
+                    {% else %}bg-secondary{% endif %}">
+                    {{ espece.statut }}
+                </span>
+            </td>
+            <td>
+                {% if espece.alerte_temperature %}<span class="badge bg-danger">🌡️</span>{% endif %}
+                {% if espece.alerte_ph %}<span class="badge bg-warning text-dark">🧪</span>{% endif %}
+            </td>
+            <td><a href="/especes/{{ espece.id }}/" class="btn btn-sm btn-outline-primary">Voir</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-muted">Aucune espèce trouvée.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
